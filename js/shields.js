@@ -27,7 +27,7 @@ const themeToggle    = document.getElementById("themeToggle");
 
 const PHOTOS = window.SHIELDS_DATA;
 const IMG_BASE = "./img/shields/";
-const TYPE_LABELS = { SHO: "ШО", SHR: "ШР", VRU: "ВРУ", PANEL: "ЩИТ" };
+const TYPE_LABELS = { SHO: "ШО", SHR: "ШР", VRU: "ВРУ", PANEL: "ЩИТ", MAP: "СХЕМА" };
 
 function escapeHTML(str) {
   return String(str)
