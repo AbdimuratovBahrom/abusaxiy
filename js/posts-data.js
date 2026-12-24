@@ -1073,6 +1073,46 @@ window.POSTS_DATA = {
       ]
     },
     {
+      "id": "parking",
+      "title": {
+        "ru": "Стоянки",
+        "uz_latn": "Stoyankalar",
+        "uz_cyrl": "Стоянкалар"
+      },
+      "posts": [
+        {
+          "n": 62,
+          "callsign": { "ru": "17", "uz_latn": "17", "uz_cyrl": "17" },
+          "post": {
+            "ru": "Служебная стоянка",
+            "uz_latn": "Xizmat stoyankasi",
+            "uz_cyrl": "Хизмат стоянкаси"
+          },
+          "map": null
+        },
+        {
+          "n": 63,
+          "callsign": { "ru": "18", "uz_latn": "18", "uz_cyrl": "18" },
+          "post": {
+            "ru": "Въезд на стоянку автобусов",
+            "uz_latn": "Avtobuslar stoyankasiga kirish",
+            "uz_cyrl": "Автобуслар стоянкасига кириш"
+          },
+          "map": null
+        },
+        {
+          "n": 64,
+          "callsign": { "ru": "19", "uz_latn": "19", "uz_cyrl": "19" },
+          "post": {
+            "ru": "Стоянка автобусов",
+            "uz_latn": "Avtobuslar stoyankasi",
+            "uz_cyrl": "Автобуслар стоянкаси"
+          },
+          "map": null
+        }
+      ]
+    },
+    {
       "id": "office",
       "title": {
         "ru": "Офис и комнаты электриков",
