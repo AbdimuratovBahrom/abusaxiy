@@ -719,19 +719,47 @@ window.POSTS_DATA = {
         {
           "n": 40,
           "callsign": {
-            "ru": "17 терминал",
-            "uz_latn": "17 terminal",
-            "uz_cyrl": "17 терминал"
+            "ru": "17",
+            "uz_latn": "17",
+            "uz_cyrl": "17"
           },
           "post": {
-            "ru": "Стоянка блока 5",
-            "uz_latn": "5 blok stoyankasi",
-            "uz_cyrl": "5 блок стоянкаси"
+            "ru": "Служебная стоянка",
+            "uz_latn": "Xizmat stoyankasi",
+            "uz_cyrl": "Хизмат стоянкаси"
           },
           "map": "https://maps.app.goo.gl/eXahDpDF7KV3vYk97"
         },
         {
           "n": 41,
+          "callsign": {
+            "ru": "18",
+            "uz_latn": "18",
+            "uz_cyrl": "18"
+          },
+          "post": {
+            "ru": "Въезд на стоянку автобусов",
+            "uz_latn": "Avtobuslar stoyankasiga kirish",
+            "uz_cyrl": "Автобуслар стоянкасига кириш"
+          },
+          "map": null
+        },
+        {
+          "n": 42,
+          "callsign": {
+            "ru": "19",
+            "uz_latn": "19",
+            "uz_cyrl": "19"
+          },
+          "post": {
+            "ru": "Стоянка автобусов",
+            "uz_latn": "Avtobuslar stoyankasi",
+            "uz_cyrl": "Автобуслар стоянкаси"
+          },
+          "map": null
+        },
+        {
+          "n": 43,
           "callsign": {
             "ru": "7 терминал",
             "uz_latn": "7 terminal",
@@ -745,7 +773,7 @@ window.POSTS_DATA = {
           "map": "https://maps.app.goo.gl/vL6pfLfAjsWwWNcb8"
         },
         {
-          "n": 42,
+          "n": 44,
           "callsign": {
             "ru": "8 терминал",
             "uz_latn": "8 terminal",
@@ -759,7 +787,7 @@ window.POSTS_DATA = {
           "map": "https://maps.app.goo.gl/f8tdCHDpD5rg4KDE8"
         },
         {
-          "n": 43,
+          "n": 45,
           "callsign": {
             "ru": "8а терминал",
             "uz_latn": "8a terminal",
@@ -773,7 +801,7 @@ window.POSTS_DATA = {
           "map": "https://maps.app.goo.gl/4QX1jAVcJafkFrYo6"
         },
         {
-          "n": 44,
+          "n": 46,
           "callsign": {
             "ru": "9 терминал",
             "uz_latn": "9 terminal",
@@ -787,7 +815,7 @@ window.POSTS_DATA = {
           "map": "https://maps.app.goo.gl/mehA7BJ65jAU5oJw7"
         },
         {
-          "n": 45,
+          "n": 47,
           "callsign": {
             "ru": "35 терминал",
             "uz_latn": "35 terminal",
@@ -801,7 +829,7 @@ window.POSTS_DATA = {
           "map": "https://maps.app.goo.gl/RfLs2cipqQ6AXRbx5"
         },
         {
-          "n": 46,
+          "n": 48,
           "callsign": {
             "ru": "34 терминал",
             "uz_latn": "34 terminal",
@@ -815,7 +843,7 @@ window.POSTS_DATA = {
           "map": "https://maps.app.goo.gl/rPPLS5tTQHPkTe3X9"
         },
         {
-          "n": 47,
+          "n": 49,
           "callsign": {
             "ru": "15",
             "uz_latn": "15",
@@ -829,7 +857,7 @@ window.POSTS_DATA = {
           "map": "https://maps.app.goo.gl/59o3xfC7GnEYMwJFA"
         },
         {
-          "n": 48,
+          "n": 50,
           "callsign": {
             "ru": "Марказ1",
             "uz_latn": "Markaz1",
@@ -863,7 +891,7 @@ window.POSTS_DATA = {
       },
       "posts": [
         {
-          "n": 49,
+          "n": 51,
           "callsign": {
             "ru": "161",
             "uz_latn": "161",
@@ -877,7 +905,7 @@ window.POSTS_DATA = {
           "map": null
         },
         {
-          "n": 50,
+          "n": 52,
           "callsign": {
             "ru": "162",
             "uz_latn": "162",
@@ -891,7 +919,7 @@ window.POSTS_DATA = {
           "map": null
         },
         {
-          "n": 51,
+          "n": 53,
           "callsign": {
             "ru": "163",
             "uz_latn": "163",
@@ -905,7 +933,7 @@ window.POSTS_DATA = {
           "map": null
         },
         {
-          "n": 52,
+          "n": 54,
           "callsign": {
             "ru": "164",
             "uz_latn": "164",
@@ -919,7 +947,7 @@ window.POSTS_DATA = {
           "map": null
         },
         {
-          "n": 53,
+          "n": 55,
           "callsign": {
             "ru": "165",
             "uz_latn": "165",
@@ -933,7 +961,7 @@ window.POSTS_DATA = {
           "map": null
         },
         {
-          "n": 54,
+          "n": 56,
           "callsign": {
             "ru": "166",
             "uz_latn": "166",
@@ -947,7 +975,7 @@ window.POSTS_DATA = {
           "map": null
         },
         {
-          "n": 55,
+          "n": 57,
           "callsign": {
             "ru": "167",
             "uz_latn": "167",
@@ -961,7 +989,7 @@ window.POSTS_DATA = {
           "map": null
         },
         {
-          "n": 56,
+          "n": 58,
           "callsign": {
             "ru": "168",
             "uz_latn": "168",
@@ -975,7 +1003,7 @@ window.POSTS_DATA = {
           "map": null
         },
         {
-          "n": 57,
+          "n": 59,
           "callsign": {
             "ru": "169",
             "uz_latn": "169",
@@ -989,7 +1017,7 @@ window.POSTS_DATA = {
           "map": null
         },
         {
-          "n": 58,
+          "n": 60,
           "callsign": {
             "ru": "171",
             "uz_latn": "171",
@@ -1003,7 +1031,7 @@ window.POSTS_DATA = {
           "map": null
         },
         {
-          "n": 59,
+          "n": 61,
           "callsign": {
             "ru": "172",
             "uz_latn": "172",
@@ -1017,7 +1045,7 @@ window.POSTS_DATA = {
           "map": null
         },
         {
-          "n": 60,
+          "n": 62,
           "callsign": {
             "ru": "Марказ3",
             "uz_latn": "Markaz3",
@@ -1051,7 +1079,7 @@ window.POSTS_DATA = {
       },
       "posts": [
         {
-          "n": 61,
+          "n": 63,
           "callsign": { "ru": "Марказ4", "uz_latn": "Markaz4", "uz_cyrl": "Марказ4" },
           "post": {
             "ru": "6 блок (Титаник)",
@@ -1067,46 +1095,6 @@ window.POSTS_DATA = {
             "ru": "Сотрудник пожарной безопасности 6-блок (Титаник)",
             "uz_latn": "6-blok (Titanik) yong'in xavfsizligi xodimi",
             "uz_cyrl": "6-блок (Титаник) ёнғин хавфсизлиги ходими"
-          },
-          "map": null
-        }
-      ]
-    },
-    {
-      "id": "parking",
-      "title": {
-        "ru": "Стоянки",
-        "uz_latn": "Stoyankalar",
-        "uz_cyrl": "Стоянкалар"
-      },
-      "posts": [
-        {
-          "n": 62,
-          "callsign": { "ru": "17", "uz_latn": "17", "uz_cyrl": "17" },
-          "post": {
-            "ru": "Служебная стоянка",
-            "uz_latn": "Xizmat stoyankasi",
-            "uz_cyrl": "Хизмат стоянкаси"
-          },
-          "map": null
-        },
-        {
-          "n": 63,
-          "callsign": { "ru": "18", "uz_latn": "18", "uz_cyrl": "18" },
-          "post": {
-            "ru": "Въезд на стоянку автобусов",
-            "uz_latn": "Avtobuslar stoyankasiga kirish",
-            "uz_cyrl": "Автобуслар стоянкасига кириш"
-          },
-          "map": null
-        },
-        {
-          "n": 64,
-          "callsign": { "ru": "19", "uz_latn": "19", "uz_cyrl": "19" },
-          "post": {
-            "ru": "Стоянка автобусов",
-            "uz_latn": "Avtobuslar stoyankasi",
-            "uz_cyrl": "Автобуслар стоянкаси"
           },
           "map": null
         }
