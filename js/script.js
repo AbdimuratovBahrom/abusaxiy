@@ -1087,18 +1087,6 @@ function updateLanguage() {
   if (rowSelect.options[0] && rowSelect.options[0].value === "") rowSelect.options[0].textContent = t.selectRow;
   if (storeSelect.options[0] && storeSelect.options[0].value === "") storeSelect.options[0].textContent = t.selectStore;
 
-  const aiInputEl = document.getElementById("aiInput");
-  if (aiInputEl) aiInputEl.placeholder = t.inputPlaceholder;
-
-  const aiSendBtnEl = document.getElementById("aiSendBtn");
-  if (aiSendBtnEl && aiSendBtnEl.textContent !== '⏳') aiSendBtnEl.textContent = t.sendBtn;
-
-  const aiTitleEl = document.getElementById("aiTitle");
-  if (aiTitleEl) aiTitleEl.textContent = t.aiTitle;
-
-  const aiSubtitleEl = document.getElementById("aiSubtitle");
-  if (aiSubtitleEl) aiSubtitleEl.textContent = t.aiSubtitle;
-
   const postsBtnEl = document.getElementById("postsBtn");
   if (postsBtnEl) postsBtnEl.textContent = t.postsBtn;
 
@@ -1498,11 +1486,7 @@ updateLanguage();
 updateStepperState();
 
 
-// === ИИ ЧАТ ===
-const chatContainer = document.getElementById("chatContainer");
-const aiInput = document.getElementById("aiInput");
-const aiSendBtn = document.getElementById("aiSendBtn");
-
+// === Общие функции поиска и отображения пути ===
 // ── Нормализация: кириллица ↔ латиница (для сравнения кодов магазинов) ──────
 // а=a, б=b, в=v, г=g, д=d, е=e, ж=zh, з=z, и=i, й=j, к=k, л=l, м=m,
 // н=n, о=o, п=p, р=r, с=s, т=t, у=u, ф=f, х=x, ц=ts, ч=ch, ш=sh
@@ -1766,82 +1750,6 @@ function renderPath(pathStr) {
   </div>`;
 }
 
-function formatAIMessage(text) {
-  if (!text || typeof text !== 'string') return `<div class="ai-text">${translations[currentLang].noAnswer}</div>`;
-  let html = '';
-  const lines = text.split('\n');
-  let inList = false;
-
-  for (const rawLine of lines) {
-    const line = rawLine.trim();
-
-    if (!line) {
-      if (inList) { html += '</ul>'; inList = false; }
-      html += '<div class="ai-spacer"></div>';
-      continue;
-    }
-
-    // Строка с путём (содержит ' > ' и начинается с известного элемента)
-    if (line.includes(' > ') && /^(ТП-|АВР|ВРУ|ЯРВ|ЩР|[Шш]ит|1-блок|2-блок|3-блок|Гипермаркет)/i.test(line)) {
-      if (inList) { html += '</ul>'; inList = false; }
-      html += renderPath(line);
-      continue;
-    }
-
-    // Форматирование текста
-    let formatted = line
-      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
-
-    if (line.startsWith('- ') || line.startsWith('• ')) {
-      if (!inList) { html += '<ul class="ai-list">'; inList = true; }
-      html += `<li>${formatted.replace(/^[-•]\s*/, '')}</li>`;
-    } else if (/^\d+\.\s/.test(line)) {
-      if (inList) { html += '</ul>'; inList = false; }
-      html += `<div class="ai-numbered">${formatted}</div>`;
-    } else {
-      if (inList) { html += '</ul>'; inList = false; }
-      html += `<div class="ai-text">${formatted}</div>`;
-    }
-  }
-
-  if (inList) html += '</ul>';
-  return html;
-}
-
-// ── Управление сообщениями ────────────────────────────────────────────────
-function addMessage(content, isUser = false, isHTML = false) {
-  const wrapper = document.createElement('div');
-  wrapper.className = `msg-wrapper ${isUser ? 'msg-user' : 'msg-ai'}`;
-
-  const bubble = document.createElement('div');
-  bubble.className = 'msg-bubble';
-
-  if (isHTML) bubble.innerHTML = content;
-  else bubble.textContent = content;
-
-  wrapper.appendChild(bubble);
-  chatContainer.appendChild(wrapper);
-  chatContainer.scrollTop = chatContainer.scrollHeight;
-}
-
-function showTypingIndicator() {
-  const wrapper = document.createElement('div');
-  wrapper.className = 'msg-wrapper msg-ai';
-  wrapper.id = 'typing-indicator';
-  wrapper.innerHTML = `<div class="msg-bubble typing-bubble">
-    <span class="typing-dot"></span>
-    <span class="typing-dot"></span>
-    <span class="typing-dot"></span>
-  </div>`;
-  chatContainer.appendChild(wrapper);
-  chatContainer.scrollTop = chatContainer.scrollHeight;
-}
-
-function hideTypingIndicator() {
-  document.getElementById('typing-indicator')?.remove();
-}
-
 // ── Копирование пути ──────────────────────────────────────────────────────
 function copyPath(btn) {
   const path = btn.dataset.path;
@@ -1855,116 +1763,3 @@ function copyPath(btn) {
   });
 }
 
-// ── Отправка сообщения ────────────────────────────────────────────────────
-async function sendToAI() {
-  const question = aiInput.value.trim();
-  if (!question) return;
-
-  addMessage(question, true);
-  aiInput.value = '';
-
-  if (!navigator.onLine) {
-    addMessage(`⚠️ ${translations[currentLang].aiOffline}`, false, true);
-    return;
-  }
-
-  aiSendBtn.disabled = true;
-  aiSendBtn.textContent = '⏳';
-
-  showTypingIndicator();
-
-  try {
-    const data = await callAIAPI(question);
-    hideTypingIndicator();
-
-    const t = translations[currentLang];
-    const reply = data.reply || t.noAnswer;
-    let html = formatAIMessage(reply);
-
-    // Показываем путь только если найден ровно один результат
-    if (data.found && data.paths && data.paths.length === 1) {
-      html += `<div style="margin-top:8px">${renderPath(data.paths[0].path)}</div>`;
-      html += `<div style="font-size:0.78rem;color:#475569;padding-left:4px">${t.shopsLabel}: ${data.paths[0].shops.join(', ')}</div>`;
-      html += feedNoteForShops(data.paths[0].shops);
-    }
-
-    addMessage(html, false, true);
-
-  } catch (error) {
-    hideTypingIndicator();
-    const t = translations[currentLang];
-    const isNetworkError = error instanceof TypeError && error.message.includes('fetch');
-    if (isNetworkError) {
-      addMessage(`❌ ${t.serverDown}<br><small>${t.serverDownHint}</small>`, false, true);
-    } else {
-      // Server is running but AI failed — show local results if available
-      const localResults = performLocalSearch(question);
-      if (localResults.length > 0) {
-        const lines = localResults.slice(0, 5).map(r =>
-          `• ${renderPath(r.path)} — ${t.shopsLabel.toLowerCase()}: ${r.shops.join(', ')}${feedNoteForShops(r.shops)}`
-        ).join('');
-        addMessage(`⚠️ ${t.aiUnavailable} (${error.message})<br><br>${t.dbResults}:<br>${lines}`, false, true);
-      } else {
-        addMessage(`⚠️ ${error.message}`, false, true);
-      }
-    }
-    console.error('AI error:', error);
-  } finally {
-    aiSendBtn.disabled = false;
-    aiSendBtn.textContent = translations[currentLang].sendBtn;
-  }
-}
-
-// ── Запрос к бэкенду ──────────────────────────────────────────────────────
-async function callAIAPI(question) {
-  const searchResults = performLocalSearch(question);
-
-  const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-    ? 'http://localhost:3000'
-    : 'https://abusaxiy-elektrik.onrender.com';
-
-  const controller = new AbortController();
-  const timeoutId  = setTimeout(() => controller.abort(), 30000);
-
-  try {
-    const response = await fetch(API_BASE + '/api/ai', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question, searchResults }),
-      signal: controller.signal
-    });
-    clearTimeout(timeoutId);
-
-    if (!response.ok) {
-      const err = await response.json().catch(() => ({}));
-      throw new Error(err.error || err.message || `${translations[currentLang].serverError}: ${response.status}`);
-    }
-
-    return response.json();
-  } catch (e) {
-    clearTimeout(timeoutId);
-    if (e.name === 'AbortError') throw new Error(translations[currentLang].timeout);
-    throw e;
-  }
-}
-
-// ── Быстрые кнопки ───────────────────────────────────────────────────────
-document.querySelectorAll('.quick-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    aiInput.value = btn.dataset.q;
-    sendToAI();
-  });
-});
-
-// Кнопка и Enter
-aiSendBtn.addEventListener('click', sendToAI);
-aiInput.addEventListener('keypress', e => {
-  if (e.key === 'Enter') sendToAI();
-});
-
-// ── Приветствие ───────────────────────────────────────────────────────────
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    addMessage(formatAIMessage(translations[currentLang].welcomeMsg), false, true);
-  }, 600);
-});
